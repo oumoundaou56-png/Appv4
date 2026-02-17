@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Noor Journal ✨ Complet</title>
+<meta name="theme-color" content="#0F0A14">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;600;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+:root {
+  --bg-deep: #0F0A14;
+  --bg-card: rgba(25, 16, 32, 0.7);
+  --rose-gold: #E8B4B8;
+  --plum: #8B5A7B;
+  --plum-dark: #5D3A52;
+  --gold: #D4A76A;
+  --gold-light: #E8C88A;
+  --cream: #F5EDE4;
+  --text-primary: #F5EDE4;
+  --text-secondary: rgba(245, 237, 228, 0.6);
+  --success: #7BAF8B;
+  --purple: #a78bfa;
+  --border: rgba(232, 180, 184, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 50% at 15% 20%, rgba(139,90,123,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 60% at 85% 75%, rgba(212,167,106,0.08) 0%, transparent 55%),
+              var(--bg-deep);
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.app-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.app-title em {
+  font-style: italic;
+  color: var(--rose-gold);
+  font-weight: 400;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,10,20,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  background: rgba(25,16,32,0.4);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+
+.nav-tab:hover {
+  background: rgba(232,180,184,0.08);
+  color: var(--rose-gold);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--rose-gold), var(--plum));
+  color: var(--bg-deep);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(232,180,184,0.25);
+}
+
+/* MAIN */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--rose-gold);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+/* SEARCH */
+.search-box {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(25,16,32,0.6);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.search-box:focus {
+  border-color: var(--rose-gold);
+  background: rgba(25,16,32,0.8);
+}
+
+/* FILTERS */
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  background: rgba(25,16,32,0.5);
+  border: 2px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  background: rgba(232,180,184,0.1);
+  color: var(--rose-gold);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--rose-gold), var(--plum));
+  border-color: var(--rose-gold);
+  color: var(--bg-deep);
+}
+
+/* VERSET */
+.verset-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.verset-card:hover {
+  border-color: var(--rose-gold);
+  box-shadow: 0 8px 30px rgba(232,180,184,0.15);
+}
+
+.verset-card.expanded {
+  border-color: var(--plum);
+  box-shadow: 0 12px 40px rgba(139,90,123,0.2);
+}
+
+.verset-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  text-align: right;
+  direction: rtl;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  background: rgba(212,167,106,0.08);
+  border-radius: 12px;
+  border-right: 4px solid var(--gold);
+  line-height: 2;
+}
+
+.verset-transliteration {
+  font-style: italic;
+  color: var(--rose-gold);
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.verset-traduction {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.verset-ref {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--plum-dark);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.expand-hint {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(232,180,184,0.05);
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+/* TAFSIR */
+.tafsir-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(232,180,184,0.03);
+  border-radius: 12px;
+  border-left: 4px solid var(--plum);
+}
+
+.tafsir-title {
+  color: var(--plum);
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.tafsir-text {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* MADHAHIB */
+.madhahib-section {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 2px solid var(--plum);
+  border-radius: 12px;
+}
+
+.madhahib-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.madhhab-tab {
+  padding: 0.6rem 1rem;
+  background: rgba(25,16,32,0.5);
+  border: 2px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.madhhab-tab:hover {
+  background: rgba(232,180,184,0.1);
+}
+
+.madhhab-tab.active {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: white;
+}
+
+.madhhab-content {
+  padding: 1rem;
+  background: rgba(232,180,184,0.05);
+  border-radius: 12px;
+}
+
+/* HADITHS */
+.hadiths-section {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, rgba(167,139,250,0.06), rgba(167,139,250,0.12));
+  border-left: 4px solid var(--purple);
+  border-radius: 12px;
+}
+
+.hadith-item {
+  padding: 1rem;
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(167,139,250,0.2);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.hadith-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+}
+
+.hadith-source {
+  font-size: 0.85rem;
+  color: var(--purple);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.hadith-explanation {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 0.8rem;
+  background: rgba(232,180,184,0.05);
+  border-radius: 8px;
+}
+
+/* LECONS */
+.lecons-section {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, rgba(123,175,139,0.08), rgba(123,175,139,0.15));
+  border-left: 4px solid var(--success);
+  border-radius: 12px;
+}
+
+.lecon-item {
+  padding: 1rem 1rem 1rem 3rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.lecon-item::before {
+  content: '✓';
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: var(--success);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.lecon-title {
+  font-weight: 700;
+  color: var(--plum);
+  margin-bottom: 0.5rem;
+}
+
+/* HISTOIRES GRID */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.story-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--rose-gold);
+  box-shadow: 0 8px 25px rgba(232,180,184,0.15);
+}
+
+.story-icon {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+}
+
+.story-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--plum-dark);
+  margin-bottom: 0.3rem;
+}
+
+.story-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.story-title {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .nav-tab { font-size: 0.7rem; padding: 0.5rem 0.8rem; }
+  .bismillah { font-size: 1.5rem; }
+  .stories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // ============================================================================
+    // DONNÉES ENRICHIES
+    // ============================================================================
+    
+    const VERSETS_DATA = [
+      {
+        id: 1,
+        sourate: "Al-Ikhlâs",
+        numero: 112,
+        versets: "1-4",
+        arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+        transliteration: "Qul huwa Allāhu ahad. Allāhu as-samad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan ahad.",
+        traduction: "Dis : 'Il est Allah, Unique. Allah, Le Seul à être imploré. Il n'a jamais engendré, n'a pas été engendré. Et nul n'est égal à Lui.'",
+        categories: ["Foi", "Tawhid"],
+        tafsir: {
+          resume: "Cette sourate définit l'essence du Tawhid (Unicité d'Allah). Elle équivaut à un tiers du Coran.",
+          explication: `VERSET 1 : "Qul huwa Allāhu ahad"
+
+'Ahad' exprime l'unicité absolue. Ce n'est pas seulement 'un' en nombre, mais unique en essence, attributs et actes.
+
+VERSET 2 : "Allāhu as-samad"
+
+'As-Samad' : Celui vers qui toutes les créatures se tournent dans leurs besoins, mais Lui n'a besoin de rien.
+
+VERSET 3 : "Lam yalid wa lam yūlad"
+
+Réfutation de toute idée d'enfant ou de parent. Allah est éternel sans début ni fin.
+
+VERSET 4 : "Wa lam yakun lahu kufuwan ahad"
+
+Personne n'est égal, semblable ou équivalent à Allah sous aucun aspect.`
+        },
+        madhahib: {
+          maliki: {
+            avis: "Récitation 3 fois après Fajr et Maghrib",
+            explication: "L'école Maliki recommande la récitation régulière pour ancrer le Tawhid dans le cœur."
+          },
+          hanbali: {
+            avis: "Protection contre innovations et shirk",
+            explication: "Ibn Taymiyyah considère cette sourate comme base de la croyance pure."
+          },
+          shafii: {
+            avis: "Méditation quotidienne obligatoire",
+            explication: "Comprendre son sens est aussi important que la réciter."
+          },
+          hanafi: {
+            avis: "Base de la connaissance d'Allah",
+            explication: "Premier enseignement de 'Aqidah aux enfants après Al-Fâtihah."
+          }
+        },
+        hadiths: [
+          {
+            texte: "« Dis : Il est Allah, Unique » équivaut au tiers du Coran.",
+            source: "Sahîh Al-Bukhârî 5013",
+            explication: "Cette sourate résume tout le Tawhid, d'où son équivalence avec un tiers du Coran."
+          },
+          {
+            texte: "Celui qui récite cette sourate 10 fois, Allah lui construira une maison au Paradis.",
+            source: "Musnad Ahmad 16509",
+            explication: "Récompense immense pour un acte simple avec sincérité."
+          },
+          {
+            texte: "L'amour de cette sourate garantit le Paradis.",
+            source: "Sahîh Al-Bukhârî 7375",
+            explication: "Aimer cette sourate révèle l'amour pour Allah et Son Unicité."
+          }
+        ],
+        lecons: [
+          { titre: "Affirmer l'Unicité absolue d'Allah", contenu: "Allah est Un sans associé dans l'essence, attributs et actes." },
+          { titre: "Rejeter toute forme de shirk", contenu: "Le shirk est le seul péché impardonnable sans repentir." },
+          { titre: "Se tourner uniquement vers Allah", contenu: "Dans nos besoins, espoirs et craintes - tout vers Allah seul." }
+        ]
+      },
+      {
+        id: 2,
+        sourate: "Al-Isrâ'",
+        numero: 17,
+        verset: 23,
+        arabic: "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا",
+        transliteration: "Wa qadā Rabbuka allā ta'budū illā iyyāhu wa bi-l-wālidayni ihsānā",
+        traduction: "Ton Seigneur a décrété que vous n'adoriez que Lui, et de traiter les parents avec bonté.",
+        categories: ["Parents", "Famille"],
+        tafsir: {
+          resume: "Allah associe directement le bon traitement des parents à Son adoration.",
+          explication: `Le verbe 'qadā' signifie décréter avec fermeté - c'est un ordre divin absolu.
+
+'Ihsān' ne signifie pas seulement bonté, mais excellence dans le comportement - aller au-delà du simple devoir.
+
+Le mot 'uff' (plus loin dans le verset) est la plus petite expression de mécontentement. Si même ce soupir est interdit, que dire de paroles plus dures?`
+        },
+        madhahib: {
+          maliki: "Obéissance absolue sauf dans le péché",
+          hanbali: "Priorité à la mère (3 parts) sur le père (1 part)",
+          shafii: "Obéir même aux parents non-musulmans sauf shirk",
+          hanafi: "Droits des parents avant ceux de l'épouse"
+        },
+        hadiths: [
+          {
+            texte: "Qui mérite le plus ma compagnie? Ta mère. Et ensuite? Ta mère. Et ensuite? Ta mère. Et ensuite? Ton père.",
+            source: "Sahîh Al-Bukhârî 5971",
+            explication: "La mère mérite trois parts de bonté contre une pour le père."
+          },
+          {
+            texte: "Le Paradis est sous les pieds des mères.",
+            source: "Sunan An-Nasâ'î 3104",
+            explication: "La satisfaction de la mère est une clé du Paradis."
+          }
+        ],
+        lecons: [
+          { titre: "Le bon traitement vient après l'adoration d'Allah", contenu: "C'est le droit le plus important après celui d'Allah." },
+          { titre: "Bonté même si parents injustes", contenu: "Le verset ne fait aucune condition sur le comportement des parents." }
+        ]
+      }
+    ];
+
+    const PROPHETES_DATA = [
+      { id: 1, nom: "Adam", nomArabe: "آدم", titre: "Premier Prophète", icon: "🌟" },
+      { id: 2, nom: "Noé (Nûh)", nomArabe: "نُوح", titre: "Prophète de la Patience", icon: "⛵" },
+      { id: 3, nom: "Abraham (Ibrâhîm)", nomArabe: "إِبْرَاهِيم", titre: "Ami d'Allah", icon: "🕋" },
+      { id: 4, nom: "Moïse (Mûsâ)", nomArabe: "مُوسَىٰ", titre: "Celui qui parla à Allah", icon: "📜" },
+      { id: 5, nom: "Jésus ('Îsâ)", nomArabe: "عِيسَىٰ", titre: "Le Messie", icon: "✨" },
+      { id: 6, nom: "Muhammad ﷺ", nomArabe: "مُحَمَّد", titre: "Sceau des Prophètes", icon: "🌙" }
+    ];
+
+    const COMPAGNONS_DATA = [
+      { id: 1, nom: "Abu Bakr As-Siddîq", nomArabe: "أَبُو بَكْرٍ الصِّدِّيق", titre: "Premier Calife", icon: "⭐" },
+      { id: 2, nom: "'Umar ibn Al-Khattâb", nomArabe: "عُمَر بْن الْخَطَّاب", titre: "Al-Fârûq", icon: "⚔️" },
+      { id: 3, nom: "'Uthmân ibn 'Affân", nomArabe: "عُثْمَان بْن عَفَّان", titre: "Dhû an-Nûrayn", icon: "📖" },
+      { id: 4, nom: "'Alî ibn Abî Tâlib", nomArabe: "عَلِيّ بْن أَبِي طَالِب", titre: "Le Lion d'Allah", icon: "🦁" }
+    ];
+
+    const FEMMES_DATA = [
+      { id: 1, nom: "Maryam", nomArabe: "مَرْيَم", titre: "Mère de Jésus", icon: "🌺" },
+      { id: 2, nom: "Khadîjah", nomArabe: "خَدِيجَة", titre: "Première Croyante", icon: "💎" },
+      { id: 3, nom: "'Â'ishah", nomArabe: "عَائِشَة", titre: "Mère des Croyants", icon: "📚" },
+      { id: 4, nom: "Fâtimah", nomArabe: "فَاطِمَة", titre: "La Resplendissante", icon: "✨" }
+    ];
+
+    // ============================================================================
+    // COMPOSANTS
+    // ============================================================================
+
+    const Header = () => (
+      <header className="header">
+        <div className="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+        <h1 className="app-title">Noor <em>Journal</em></h1>
+      </header>
+    );
+
+    const Navigation = ({ activeSection, setActiveSection }) => {
+      const tabs = [
+        { id: 'coran', label: '📚 Coran' },
+        { id: 'prophetes', label: '📖 Prophètes' },
+        { id: 'compagnons', label: '👨 Compagnons' },
+        { id: 'femmes', label: '👩 Femmes' },
+        { id: 'prieres', label: '🕌 Prières' }
+      ];
+
+      return (
+        <nav className="nav">
+          <div className="nav-inner">
+            {tabs.map(tab => (
+              <button
+                key={tab.id}
+                className={`nav-tab ${activeSection === tab.id ? 'active' : ''}`}
+                onClick={() => setActiveSection(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      );
+    };
+
+    const VersetCard = ({ verset }) => {
+      const [expanded, setExpanded] = useState(false);
+      const [activeMadhhab, setActiveMadhhab] = useState('maliki');
+
+      return (
+        <div 
+          className={`verset-card ${expanded ? 'expanded' : ''}`}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <div className="verset-arabic">{verset.arabic}</div>
+          <div className="verset-transliteration">{verset.transliteration}</div>
+          <div className="verset-traduction">{verset.traduction}</div>
+          <div className="verset-ref">
+            📖 {verset.sourate} {verset.numero}:{verset.versets || verset.verset}
+          </div>
+
+          {!expanded && (
+            <div className="expand-hint">
+              👇 Cliquer pour voir TAFSIR, 4 MADHÂHIB et HADITHS
+            </div>
+          )}
+
+          {expanded && (
+            <div onClick={(e) => e.stopPropagation()}>
+              {/* TAFSIR */}
+              <div className="tafsir-section">
+                <h3 className="tafsir-title">📖 Tafsir Détaillé</h3>
+                <div className="tafsir-text">
+                  <strong>Résumé :</strong><br/>
+                  {verset.tafsir.resume}
+                  <br/><br/>
+                  <strong>Explication :</strong><br/>
+                  {verset.tafsir.explication}
+                </div>
+              </div>
+
+              {/* 4 MADHAHIB */}
+              <div className="madhahib-section">
+                <h3 className="tafsir-title">⚖️ Les 4 Écoles</h3>
+                <div className="madhahib-tabs">
+                  {['maliki', 'hanbali', 'shafii', 'hanafi'].map(m => (
+                    <button
+                      key={m}
+                      className={`madhhab-tab ${activeMadhhab === m ? 'active' : ''}`}
+                      onClick={() => setActiveMadhhab(m)}
+                    >
+                      {m === 'maliki' ? '🟢 Mâlikî' :
+                       m === 'hanbali' ? '🔵 Hanbalî' :
+                       m === 'shafii' ? '🟡 Shâfi'î' :
+                       '🟣 Hanafî'}
+                    </button>
+                  ))}
+                </div>
+                <div className="madhhab-content">
+                  {typeof verset.madhahib[activeMadhhab] === 'object' ? (
+                    <>
+                      <strong>Avis :</strong> {verset.madhahib[activeMadhhab].avis}<br/><br/>
+                      <strong>Explication :</strong> {verset.madhahib[activeMadhhab].explication}
+                    </>
+                  ) : (
+                    verset.madhahib[activeMadhhab]
+                  )}
+                </div>
+              </div>
+
+              {/* HADITHS */}
+              <div className="hadiths-section">
+                <h3 className="tafsir-title">📿 Hadiths Liés ({verset.hadiths.length})</h3>
+                {verset.hadiths.map((h, i) => (
+                  <div key={i} className="hadith-item">
+                    <div className="hadith-text">« {h.texte} »</div>
+                    <div className="hadith-source">📚 {h.source}</div>
+                    <div className="hadith-explanation">💡 {h.explication}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* LECONS */}
+              <div className="lecons-section">
+                <h3 className="tafsir-title">💡 Leçons Pratiques</h3>
+                {verset.lecons.map((l, i) => (
+                  <div key={i} className="lecon-item">
+                    <div className="lecon-title">{l.titre}</div>
+                    <div className="tafsir-text">{l.contenu}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    const CoranSection = () => {
+      const [searchTerm, setSearchTerm] = useState('');
+      const [selectedCategory, setSelectedCategory] = useState('Tous');
+
+      const categories = ['Tous', 'Foi', 'Tawhid', 'Parents', 'Famille'];
+      
+      const versetsFiltrés = VERSETS_DATA.filter(v => {
+        const matchSearch = v.traduction.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           v.sourate.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchCategory = selectedCategory === 'Tous' || v.categories.includes(selectedCategory);
+        return matchSearch && matchCategory;
+      });
+
+      return (
+        <section className="section active">
+          <div className="card">
+            <h2 className="card-title">📚 Versets du Coran</h2>
+            
+            <input
+              type="text"
+              className="search-box"
+              placeholder="🔍 Rechercher un verset..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+
+            <div className="filter-row">
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ 
+              background: 'rgba(212,167,106,0.1)', 
+              padding: '1rem', 
+              borderRadius: '12px',
+              marginBottom: '1.5rem',
+              textAlign: 'center',
+              fontWeight: 700,
+              color: 'var(--plum)'
+            }}>
+              {versetsFiltrés.length} verset{versetsFiltrés.length > 1 ? 's' : ''} avec TAFSIR COMPLET
+            </div>
+          </div>
+
+          {versetsFiltrés.map(v => <VersetCard key={v.id} verset={v} />)}
+        </section>
+      );
+    };
+
+    const HistoiresSection = ({ data, title }) => (
+      <section className="section active">
+        <div className="card">
+          <h2 className="card-title">{title}</h2>
+          <div className="stories-grid">
+            {data.map(item => (
+              <div key={item.id} className="story-card">
+                <div className="story-icon">{item.icon}</div>
+                <div className="story-name">{item.nom}</div>
+                <div className="story-arabic">{item.nomArabe}</div>
+                <div className="story-title">{item.titre}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const PrieresSection = () => (
+      <section className="section active">
+        <div className="card">
+          <h2 className="card-title">🕌 Mes Prières</h2>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            Section prières en développement...
+          </p>
+        </div>
+      </section>
+    );
+
+    // ============================================================================
+    // APP PRINCIPALE
+    // ============================================================================
+
+    const App = () => {
+      const [activeSection, setActiveSection] = useState('coran');
+
+      return (
+        <>
+          <Header />
+          <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
+          <main className="main">
+            {activeSection === 'coran' && <CoranSection />}
+            {activeSection === 'prophetes' && <HistoiresSection data={PROPHETES_DATA} title="📖 Prophètes" />}
+            {activeSection === 'compagnons' && <HistoiresSection data={COMPAGNONS_DATA} title="👨 Compagnons" />}
+            {activeSection === 'femmes' && <HistoiresSection data={FEMMES_DATA} title="👩 Femmes Illustres" />}
+            {activeSection === 'prieres' && <PrieresSection />}
+          </main>
+        </>
+      );
+    };
+
+    // MONTAGE
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+</body>
+</html>
